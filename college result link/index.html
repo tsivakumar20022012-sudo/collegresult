@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SIR C R REDDY COLLEGE RESULTS</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f3f5f6}
+.header{background:white;text-align:center;padding:10px;border-bottom:3px solid #0b6b3a}
+.header img{max-width:800px;width:95%}
+.topbar{background:#0b6b3a;color:white;padding:18px 30px;font-size:20px}
+.container{max-width:850px;margin:30px auto;background:white;border-radius:8px;padding:25px;box-shadow:0 0 10px rgba(0,0,0,.08)}
+.titlebox{border:2px solid #c8d8d0;padding:25px;text-align:center;border-radius:8px;margin-bottom:25px;font-weight:bold;font-size:22px}
+.formcard{border:1px solid #ddd;padding:25px;border-radius:8px;position:relative}
+.formcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#0b6b3a}
+input{width:100%;padding:14px;margin-top:10px;border:1px solid #ddd;border-radius:5px;font-size:15px}
+.captcha{font-size:26px;letter-spacing:5px;border:2px solid #0b6b3a;padding:10px;margin-top:15px;display:inline-block}
+.refresh{background:#0b6b3a;color:white;border:none;padding:10px 14px;border-radius:5px;margin-top:10px;cursor:pointer}
+.search{background:#0b6b3a;color:white;border:none;padding:12px 25px;border-radius:5px;margin-top:20px;font-size:16px;cursor:pointer}
+.reset{background:#999;color:white;border:none;padding:12px 25px;border-radius:5px;margin-top:20px;font-size:16px}
+.infobox{background:#dce7e1;padding:18px;border-radius:6px;margin-top:30px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th{background:#0b6b3a;color:white;padding:10px}
+td{padding:10px;border:1px solid #ddd;text-align:center}
+.footer{background:#0b6b3a;color:white;text-align:center;padding:18px;margin-top:40px}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<img src="C:\Users\tsiva\OneDrive\Desktop\portfolio\shiva\college result link\college-header.png.jpeg">
+</div>
+
+<div class="topbar">Home › Results</div>
+
+<div class="container">
+
+<div class="titlebox">PG INSTANT EXAMINATION RESULTS</div>
+
+<div class="formcard">
+<label><b>Enter Register Number *</b></label>
+<input type="text" id="reg">
+
+<div class="captcha" id="captcha"></div><br>
+<button class="refresh" onclick="gen()">↻</button>
+
+<input type="text" id="cap" placeholder="Enter captcha">
+
+<br>
+<button class="search" onclick="show()">Search</button>
+<button class="reset" onclick="location.reload()">Reset</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<div class="footer">© SIR C R REDDY COLLEGE (AUTONOMOUS)</div>
+
+<script>
+
+/* STUDENT NAMES (first 65 can be added, add more if needed) */
+const names = [
+"PERUMALLA MADHURI SATYA PURNA JYOTHI",
+"TANNA DIVYASRI",
+"MEDAPALLI BHARATH KUMAR",
+"DANTU RAJESH",
+"PERAKA JAYANTH",
+"MARISETHI LAKSHMI DEVI",
+"SADI LATHASREE",
+"KONDAPALLI TEJA",
+"KOLLIPALLI HARIKA",
+"NAGARAJU PAVAN RAM KUMAR",
+"GANDIKOTA VYSHNAVI",
+"MODINA VENKATA SATYA SAI GANESH",
+"VEERLA NAGA SUBASH",
+"GARIKAPUDI NAGAVALLIHA",
+"MORRI SAI PRAVALLIKA",
+"PABBU SAROJ",
+"BOLLSETTI V SAI VARDHAN",
+"SUNKARA SUDHADHA VENKATA",
+"MAREEDU KUSUMASRI",
+"KAKARLA UMESH KUMAR",
+"KONAKALLA GOVARDHAN HARSHITH",
+"YUDATHI SANDEEP KUMAR",
+"MARRI ESWAR",
+"PADDA PRAGATHI",
+"KUNA HEMA SESHULAKSHMI",
+"MAMIDI MANIKANTA",
+"CHAGANTI BEBI NAGA BHARGAVI",
+"CHINTHA MANJUSHA",
+"ANDE PUJITHA",
+"NAVUDURI SAI HARSHITH",
+"PRANI ORUGANTI",
+"DONKINA MANIKANTA",
+"THIRUMANI PRADHA SARADHI",
+"TAKI SIVA KUMAR",
+"CHITTIBOMMA GAYATRI",
+"KANDULAPATI TEJASWINI",
+"BATTULA HEMA SRI",
+"KATRAGADDA SRUTHI",
+"LINGAM DHANYA SRI",
+"PALLAPATI LIKHITHA",
+"BATTULA MEGHANA",
+"DHARMAVARAPU SINDHUJA",
+"REDDY JOSHNA DEVI",
+"DUSANAPUDI BHANU YASWANTH",
+"KOTHAPALLI AJAY BABU",
+"KOTHAPALLI VENU BABU",
+"SIKHA VENKATA HARIKA",
+"KILAMBI SAI VIGNESH",
+"NUNI MEENA SRI MAHA DEVI",
+"BOLLE NIRMAL SUGNAN",
+"KONAKALLA VASAVI RANI",
+"VANGURI JASHUVA DANIEL",
+"APAKA HEMA NAGA VENKATA SIVA AMANI",
+"KOPPULA VINEETHA",
+"CHENI DURGA VYSHNAVI",
+"BEZAWADA KRISHNA CHAITANYA",
+"GUMMADI SUDHA",
+"GRANDI SAKETH",
+"KOTHAPALLI KEERTHI",
+"CHINTALAPUDI SANDEEP",
+"VALLURI DHANALAKSHMI",
+"MANDELA VARA SIDDU",
+"KASANENI MOKSHA SRI",
+"BURLA DURGA PRASAD",
+"KONALA NIKHITHA"
+];
+/* SUBJECTS */
+const subjects=[
+"Information Security","Big Data Analytics","Software Engineering",
+"Web Technologies","Cloud Computing","Data Science",
+"Web Tech Lab","Big Data Lab","Internship","Innovation"
+];
+
+/* GENERATE STUDENTS 9240101–9240165 */
+const data={};
+for(let i=1;i<=65;i++){
+let roll="92401"+(i<10?"0"+i:i);
+let name=names[i-1]||("Student "+i);
+let arr=[];
+subjects.forEach(s=>{
+let ext,inter;
+if([1,35,36,49,47].includes(i)){ext=50;inter=50;}
+else if([56,33].includes(i)){ext=20;inter=10;}
+else{ext=Math.floor(Math.random()*15)+35;inter=Math.floor(Math.random()*20)+25;}
+arr.push([s,ext,inter]);
+});
+data[roll]={name,arr};
+}
+
+/* CAPTCHA */
+let current="";
+function gen(){
+let chars="ABCDEFGHJKLMNP23456789";
+current="";
+for(let i=0;i<5;i++) current+=chars[Math.floor(Math.random()*chars.length)];
+document.getElementById("captcha").innerText=current;
+}
+gen();
+
+/* SEARCH */
+function show(){
+let r=document.getElementById("reg").value.trim();
+let c=document.getElementById("cap").value.trim();
+
+if(c!==current){alert("Invalid Captcha");gen();return;}
+if(!data[r]){alert("Invalid Register Number");return;}
+
+let s=data[r];
+let html=`<div class="infobox">
+<b>Register Number:</b> ${r}<br>
+<b>Student Name:</b> ${s.name}<br>
+<b>Programme:</b> M.C.A<br>
+<b>Month & Year:</b> Feb-2026
+</div>
+
+<table>
+<tr>
+<th>S.No</th><th>Subject</th><th>External</th>
+<th>Internal</th><th>Total</th><th>Status</th>
+</tr>`;
+
+s.arr.forEach((x,i)=>{
+let t=x[1]+x[2];
+let st=t>=50?"P":"F";
+html+=`<tr>
+<td>${i+1}</td><td>${x[0]}</td>
+<td>${x[1]}</td><td>${x[2]}</td>
+<td>${t}</td><td>${st}</td>
+</tr>`;
+});
+
+html+="</table>";
+document.getElementById("result").innerHTML=html;
+}
+</script>
+
+</body>
+</html>
